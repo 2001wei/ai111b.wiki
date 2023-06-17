@@ -1,0 +1,38 @@
+題目:語言處理
+
+參考ChatGPT跟別人的實作結果並理解其運作道理
+
+import requests
+
+def translate_text(text, source_lang, target_lang):
+    url = "https://translation.googleapis.com/language/translate/v2"
+    params = {
+        "key": "YOUR_API_KEY",  # 請替換為您自己的Google Translate API金鑰
+        "q": text,
+        "source": source_lang,
+        "target": target_lang
+    }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+
+    if "data" in data and "translations" in data["data"]:
+        translations = data["data"]["translations"]
+        if translations:
+            return translations[0]["translatedText"]
+
+    return None
+
+# 測試程式碼
+chinese_text = "你好，世界！"
+korean_text = translate_text(chinese_text, "zh-CN", "ko")
+
+if korean_text:
+    print(f"中文: {chinese_text}")
+    print(f"韓文: {korean_text}")
+else:
+    print("翻譯失敗")
+
+
+
+Google Translate API金鑰的部分:https://www.796t.com/content/1549191982.html
