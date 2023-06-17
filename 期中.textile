@@ -35,4 +35,4 @@ else:
 
 
 
-Google Translate API金鑰的部分:https://www.796t.com/content/1549191982.html
+Google Translate API金鑰的部分:
