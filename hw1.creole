@@ -1,0 +1,49 @@
+看過老師的程式後理解，讓ChatGPT產生一個新的code給我
+
+import random
+
+def generate_random_line():
+    """隨機生成一條回歸線"""
+    slope = random.uniform(-10, 10)
+    intercept = random.uniform(-10, 10)
+    return slope, intercept
+
+def calculate_error(line, data):
+    """計算回歸線與數據之間的誤差"""
+    total_error = 0
+    for x, y in data:
+        predicted_y = line[0] * x + line[1]
+        error = (predicted_y - y) ** 2
+        total_error += error
+    return total_error
+
+def hill_climbing(data, iterations):
+    """使用爬山演算法找出最佳的回歸線"""
+    best_line = generate_random_line()
+    best_error = calculate_error(best_line, data)
+
+    for _ in range(iterations):
+        new_line = generate_random_line()
+        new_error = calculate_error(new_line, data)
+
+        if new_error < best_error:
+            best_line = new_line
+            best_error = new_error
+
+    return best_line
+
+# 測試程式碼
+# 假設我們有一些數據點
+data = [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)]
+
+# 使用爬山演算法找出最佳的回歸線
+best_fit_line = hill_climbing(data, iterations=1000)
+
+print("最佳回歸線:")
+print(f"斜率: {best_fit_line[0]}")
+print(f"截距: {best_fit_line[1]}")
+
+
+測資結果
+
+
