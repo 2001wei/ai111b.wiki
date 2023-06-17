@@ -1,0 +1,36 @@
+參考ChatGPT並理解
+
+import openai
+
+def call_openai_api(prompt):
+    openai.api_key = 'YOUR_API_KEY'  # 請替換為您的OpenAI API金鑰
+
+    response = openai.Completion.create(
+        engine='text-davinci-003',
+        prompt=prompt,
+        max_tokens=50,
+        n=1,
+        stop=None,
+        temperature=0.7
+    )
+
+    if response and 'choices' in response and response['choices'][0] and 'text' in response['choices'][0]:
+        return response['choices'][0]['text']
+    
+    return None
+
+# 測試程式碼
+prompt = "你好，我是ChatGPT。"
+response = call_openai_api(prompt)
+
+if response:
+    print(response)
+else:
+    print("OpenAI API 呼叫失敗")
+
+
+請確保您已經註冊並取得了OpenAI API金鑰，並將 "YOUR_API_KEY" 替換為您自己的API金鑰。
+
+在上述程式碼中，我們使用了OpenAI的ChatGPT模型來進行互動式對話。您可以通過設置相應的引擎、提示(prompt)、最大生成令牌數(max_tokens)、溫度(temperature)等參數來自定義API的呼叫。上述程式示例僅展示了一個簡單的對話請求，您可以根據您的需求進行修改和擴展。
+
+請注意，使用OpenAI API需要遵守相關服務條款和使用政策。請參閱OpenAI官方文件以取得更多關於API的詳細資訊和指南。
