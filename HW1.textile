@@ -45,5 +45,4 @@ print(f"截距: {best_fit_line[1]}")
 
 
 測資結果
-![image](https://github.com/2001wei/ai111b/assets/79678716/92b1bf2b-e157-4ecc-aae1-5f687b1046ad)
-
+!https://cdn.discordapp.com/attachments/650950122234052631/986594567052746752/linux.jpg!
