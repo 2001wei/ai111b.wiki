@@ -1,0 +1,56 @@
+參考ChatGPT並理解
+
+def solve_maze(maze, start, end):
+    rows = len(maze)
+    cols = len(maze[0])
+    visited = [[False for _ in range(cols)] for _ in range(rows)]  # 記錄已訪問的格子
+    path = []  # 存儲最佳路徑
+
+    def dfs(row, col):
+        # 檢查是否越界或遇到牆壁或已訪問過
+        if row < 0 or row >= rows or col < 0 or col >= cols or maze[row][col] == 1 or visited[row][col]:
+            return False
+
+        # 標記為已訪問
+        visited[row][col] = True
+        path.append((row, col))
+
+        # 達到終點
+        if (row, col) == end:
+            return True
+
+        # 嘗試向上、下、左、右四個方向搜索
+        if dfs(row - 1, col) or dfs(row + 1, col) or dfs(row, col - 1) or dfs(row, col + 1):
+            return True
+
+        # 若四個方向都無法找到終點，則回退
+        path.pop()
+        return False
+
+    # 從起點開始搜索
+    dfs(start[0], start[1])
+    return path
+
+# 測試程式碼
+maze = [
+    [0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 0],
+    [0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 0, 1, 0]
+]
+start = (0, 0)
+end = (4, 4)
+
+path = solve_maze(maze, start, end)
+
+if path:
+    print("找到路徑:")
+    for row, col in path:
+        print(f"({row}, {col})")
+else:
+    print("找不到路徑")
+
+
+測資結果
+!https://img.onl/gGMqKW!
