@@ -29,6 +29,8 @@ else:
     print("OpenAI API 呼叫失敗")
 
 
+
+
 請確保您已經註冊並取得了OpenAI API金鑰，並將 "YOUR_API_KEY" 替換為您自己的API金鑰。
 
 在上述程式碼中，我們使用了OpenAI的ChatGPT模型來進行互動式對話。您可以通過設置相應的引擎、提示(prompt)、最大生成令牌數(max_tokens)、溫度(temperature)等參數來自定義API的呼叫。上述程式示例僅展示了一個簡單的對話請求，您可以根據您的需求進行修改和擴展。
