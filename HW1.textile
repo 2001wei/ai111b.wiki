@@ -45,4 +45,4 @@ print(f"截距: {best_fit_line[1]}")
 
 
 測資結果
-!https://lurl.cc/4YHGw!
+!https://img.onl/5tCK2z!
